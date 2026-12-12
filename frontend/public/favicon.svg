@@ -1,8 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="18" fill="#0B0C0A"/>
-  <path fill="#64D2FF" d="M18 12h28a8 8 0 0 1 8 8v25a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8Z"/>
-  <path fill="#002E3A" d="M18 20h28v4H18z"/>
-  <circle cx="24" cy="33" r="3" fill="#002E3A"/>
-  <circle cx="40" cy="33" r="3" fill="#002E3A"/>
-  <path d="M22 41c2.7 3.3 6 5 10 5s7.3-1.7 10-5" fill="none" stroke="#002E3A" stroke-linecap="round" stroke-width="4"/>
+  <defs>
+    <clipPath id="tile">
+      <rect id="tile-shape" width="64" height="64" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="#292b38" d="M0 0h64v64H0z"/>
+    <g id="icon-mark" fill="#272937" stroke-linecap="round">
+      <circle cx="21.7" cy="28.3" r="16.7" fill="#7aa2f8"/>
+      <circle cx="15.6" cy="24.9" r="1.85"/>
+      <circle cx="25.9" cy="24.9" r="1.85"/>
+      <path d="M15.1 33.6c1.5-2.7 5.3-3 7.8-.5" fill="none" stroke="#272937" stroke-width="1.8"/>
+      <circle cx="41.1" cy="39" r="17.3" fill="#fdaf71"/>
+      <circle cx="35.1" cy="35.6" r="1.85"/>
+      <circle cx="47.8" cy="35.6" r="1.85"/>
+      <path d="M36 42.8c2.4 3.9 8.7 3.9 11 0" fill="none" stroke="#272937" stroke-width="1.8"/>
+    </g>
+  </g>
 </svg>

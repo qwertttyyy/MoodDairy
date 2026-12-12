@@ -204,7 +204,15 @@ for (const darkMode of [false, true]) {
         if (reduceTransparency) {
           expect(material.background).toMatch(/^rgb\(/)
           expect(material.blur).toBe('none')
-        } else expect(material.blur).toContain('blur(')
+        } else if (selector === '.tab-bar') {
+          expect(material.background).toBe(
+            darkMode ? 'rgba(23, 23, 23, 0.45)' : 'rgba(255, 255, 255, 0.45)',
+          )
+          expect(material.blur).toBe('blur(10px) saturate(1.35)')
+        } else {
+          expect(material.background).toMatch(/^rgba\(/)
+          expect(material.blur).toContain('blur(')
+        }
       }
       await page.screenshot({
         path: `/tmp/moods-frontend-review/${info.project.name}-${darkMode ? 'dark' : 'light'}-${reduceTransparency ? 'reduced' : 'normal'}-feed.png`,

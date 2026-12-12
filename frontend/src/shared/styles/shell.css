@@ -4,6 +4,10 @@
   min-height: 100dvh;
 }
 
+:root:has(.app-shell) {
+  scroll-padding-bottom: calc(var(--tabbar-bottom) + var(--tabbar-h) + 12px);
+}
+
 .skip-link {
   position: fixed;
   top: var(--safe-t);
@@ -49,22 +53,24 @@
 .page-header {
   display: flex;
   align-items: center;
-  min-height: 41px;
-  margin-bottom: 16px;
+  min-height: 44px;
+  margin-bottom: 20px;
 }
 
 .large-title {
   flex: 1;
   min-width: 0;
-  font-size: 34px;
-  line-height: 41px;
-  font-weight: 700;
-  letter-spacing: -0.4px;
+  font-size: clamp(2.5rem, 2rem + 2.5vw, 3.25rem);
+  line-height: 1.07;
+  font-weight: 690;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
   color: var(--c-primary);
 }
 
 .page-info {
   margin-left: 12px;
+  color: var(--accent);
 }
 
 .offline-notice {
@@ -83,90 +89,163 @@
   color: var(--c-secondary);
 }
 
-/* ============================================
-   НИЖНИЙ ДОК: КАПСУЛА ВКЛАДОК + КНОПКА «+»
-   Кнопка стоит рядом с капсулой, а не над ней: так это сделано в системных
-   приложениях iOS 26, и она не перекрывает последнюю строку ленты.
-   ============================================ */
+/* Лента прокручивается под полупрозрачной капсулой. */
 .tab-dock {
   position: fixed;
-  left: 50%;
-  width: min(calc(100% - 32px), 688px);
-  transform: translateX(-50%);
+  inset-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  max-width: 368px;
+  margin-inline: auto;
   bottom: var(--tabbar-bottom);
   z-index: 50;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  pointer-events: none;
 }
 
 .tab-bar {
-  --lg-bg: rgba(255, 255, 255, 0.68);
-  --lg-blur: 18px;
-  --lg-sat: 1.55;
-  --lg-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 28px rgba(0, 0, 0, 0.14);
+  --dock-surface-rgb: 255 255 255;
+  --dock-edge-ink: #141414;
+  --dock-selection: color-mix(in srgb, var(--dock-edge-ink) 10%, transparent);
+  --dock-ink: #202020;
+  --tab-offset: 0;
+  --dock-padding: 4px;
+  position: relative;
   flex: 1 1 auto;
   min-width: 0;
-  display: flex;
-  align-items: stretch;
-  height: var(--tabbar-h);
-  padding: 7px;
-  border-radius: 29px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: var(--tabbar-h);
+  padding: var(--dock-padding);
+  border: 1px solid color-mix(in srgb, var(--dock-edge-ink) 16%, transparent);
+  border-block-start-color: color-mix(in srgb, var(--dock-edge-ink) 25%, transparent);
+  border-radius: var(--r-pill);
+  background: rgb(var(--dock-surface-rgb));
+  box-shadow:
+    inset 0 1px rgb(255 255 255 / 5%),
+    0 5px 16px rgb(0 0 0 / 16%);
+  pointer-events: auto;
+}
+
+[data-theme='dark'] .tab-bar {
+  --dock-surface-rgb: 23 23 23;
+  --dock-edge-ink: #ededed;
+  --dock-ink: #f4f4f4;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .tab-bar {
+    background:
+      linear-gradient(155deg, rgb(255 255 255 / 10%), transparent 62%),
+      rgb(var(--dock-surface-rgb) / 45%);
+    -webkit-backdrop-filter: blur(10px) saturate(1.35);
+    backdrop-filter: blur(10px) saturate(1.35);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .tab-bar {
+    background: var(--surface-solid);
+    border-color: var(--c-secondary);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.tab-bar[data-active-tab='chart'] {
+  --tab-offset: 1;
+}
+
+.tab-bar[data-active-tab='settings'] {
+  --tab-offset: 2;
+}
+
+.tab-bar::before {
+  content: '';
+  position: absolute;
+  inset: var(--dock-padding) auto var(--dock-padding) var(--dock-padding);
+  width: calc((100% - 2 * var(--dock-padding)) / 3);
+  border-radius: var(--r-pill);
+  background: var(--dock-selection);
+  transform: translateX(calc(var(--tab-offset) * 100%));
+  transition: transform 230ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
 }
 
 .tab-btn {
-  flex: 1;
+  position: relative;
   min-width: 0;
-  /* Концентричность: 29 внешний минус 7 отступа. */
-  border-radius: 22px;
+  min-height: 44px;
+  border-radius: var(--r-pill);
+  padding: 2px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  color: var(--c-secondary);
-  transition:
-    color var(--t-fast),
-    background var(--t-fast);
+  color: var(--dock-ink);
+  transition: opacity var(--t-fast);
 }
 
 .tab-btn svg {
-  width: 24px;
-  height: 24px;
-  display: block;
+  width: 22px;
+  height: 22px;
+  flex: none;
 }
 
 .tab-btn span {
-  font-size: 11px;
-  line-height: 13px;
-  font-weight: 500;
+  max-width: 100%;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  font-weight: 550;
   letter-spacing: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
-.tab-btn.active {
+.tab-btn[aria-current='page'] span {
+  font-weight: 700;
+}
+
+.tab-btn[aria-current='page'] svg {
   color: var(--accent);
-  background: rgba(255, 255, 255, 0.75);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-[data-theme='dark'] .tab-bar {
-  --lg-bg: rgba(48, 48, 54, 0.58);
-  --lg-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 8px 28px rgba(0, 0, 0, 0.55);
-}
-
-[data-theme='dark'] .tab-btn.active {
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: none;
+.tab-btn:focus-visible {
+  outline-offset: -2px;
 }
 
 .tab-btn:active {
-  opacity: 0.7;
+  opacity: 0.65;
 }
 
-/* Кнопка добавления: круг ростом с капсулу. */
+@media (max-width: 360px) {
+  .tab-dock {
+    inset-inline: max(10px, env(safe-area-inset-left, 0px))
+      max(10px, env(safe-area-inset-right, 0px));
+  }
+
+  .tab-bar {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+  }
+
+  .tab-bar::before {
+    content: none;
+  }
+
+  .tab-btn[aria-current='page'] {
+    background: var(--dock-selection);
+  }
+
+  .tab-dock .fab-add {
+    width: 52px;
+    height: 52px;
+  }
+}
+
 .fab-add {
-  width: var(--tabbar-h);
-  height: var(--tabbar-h);
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   flex: none;
   display: flex;
@@ -174,16 +253,16 @@
   justify-content: center;
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 6px 20px rgba(10, 124, 140, 0.42);
   transition: transform var(--t-fast);
+  pointer-events: auto;
 }
 
-[data-theme='dark'] .fab-add {
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.7);
+.fab-add:disabled {
+  opacity: 0.48;
 }
 
-.fab-add:active {
-  transform: scale(0.9);
+.fab-add:enabled:active {
+  transform: scale(0.94);
 }
 
 .fab-add svg {

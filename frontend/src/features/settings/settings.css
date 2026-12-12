@@ -1,20 +1,14 @@
-/* settings.css — экран «Настройки»: группы-inset, строки, теги и доступ для врача.
-
-   Метрики повторяют .group/.row/.sep макета frag_v1.html: карточка радиуса 20
-   с паддингом 8, внутренняя строка радиуса 12. Стекла здесь нет — только
-   плотная заливка var(--card), как в системных «Настройках» iOS. */
+/* settings.css — экран «Настройки»: группы, теги и доступ для врача. */
 
 /* ============================================
    ГРУППА И ЕЁ ЗАГОЛОВОК
    ============================================ */
 .settings-title {
-  padding: 0 16px;
-  margin: 0 0 7px;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  padding: 0 12px;
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  font-weight: 680;
   color: var(--c-secondary);
 }
 

@@ -1,6 +1,6 @@
 ;(function () {
-  var DARK_COLOR = '#000000'
-  var LIGHT_COLOR = '#f2f2f7'
+  var DARK_COLOR = '#0a0a0a'
+  var LIGHT_COLOR = '#ededed'
   var isSharePage = window.location.pathname.indexOf('/share/') === 0
   var dark = window.matchMedia('(prefers-color-scheme: dark)').matches
   var reduceTransparency = window.matchMedia('(prefers-reduced-transparency: reduce)').matches

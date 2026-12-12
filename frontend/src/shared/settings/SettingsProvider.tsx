@@ -82,7 +82,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     document.documentElement.setAttribute('data-theme', settings.darkMode ? 'dark' : 'light')
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', settings.darkMode ? '#000000' : '#f2f2f7')
+      ?.setAttribute('content', settings.darkMode ? '#0a0a0a' : '#ededed')
   }, [settings.darkMode])
 
   useLayoutEffect(() => {

@@ -23,11 +23,7 @@
   flex: none;
   padding: 2px;
   border-radius: 18px;
-  background: rgba(120, 120, 128, 0.12);
-}
-
-[data-theme='dark'] .guide-tabs {
-  background: rgba(120, 120, 128, 0.24);
+  background: var(--field-bg);
 }
 
 .guide-tab-btn {
@@ -45,17 +41,9 @@
 }
 
 .guide-tab-btn.active {
-  background: #ffffff;
-  color: var(--c-primary);
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.14),
-    0 0 0 0.5px rgba(0, 0, 0, 0.04);
-}
-
-[data-theme='dark'] .guide-tab-btn.active {
   background: var(--field-raised);
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  color: var(--c-primary);
+  box-shadow: var(--card-shadow);
 }
 
 /* ============================================

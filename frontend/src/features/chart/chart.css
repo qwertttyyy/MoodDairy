@@ -1,10 +1,6 @@
-/* chart.css — экран «График»: выбор периода, сводка, два холста и статистика.
-   Стекла здесь нет: оно живёт только в навигации оболочки. */
-
-/* На этом экране крупный заголовок стоит ближе к содержимому, чем в ленте:
-   сразу под ним идёт сегмент-контрол, а не карточка. */
+/* chart.css — экран «График»: выбор периода, сводка, два холста и статистика. */
 #tab-chart .page-header {
-  margin-bottom: 6px;
+  margin-bottom: 14px;
 }
 
 /* ============================================
@@ -16,11 +12,7 @@
   padding: 2px;
   display: flex;
   border-radius: 18px;
-  background: rgba(120, 120, 128, 0.12);
-}
-
-[data-theme='dark'] .chart-seg {
-  background: rgba(120, 120, 128, 0.24);
+  background: var(--field-bg);
 }
 
 .chart-seg-btn {
@@ -40,17 +32,9 @@
 }
 
 .chart-seg-btn.active {
-  background: #ffffff;
+  background: var(--field-raised);
   color: var(--c-primary);
-  box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.14),
-    0 0 0 0.5px rgba(0, 0, 0, 0.04);
-}
-
-[data-theme='dark'] .chart-seg-btn.active {
-  background: #48484a;
-  color: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--card-shadow);
 }
 
 /* ============================================
@@ -238,14 +222,14 @@
 }
 
 .ch-mood {
-  --ch-line: #0a7c8c;
-  --ch-fill-top: rgba(10, 124, 140, 0.2);
-  --ch-fill-bottom: rgba(10, 124, 140, 0.01);
-  --ch-grid: #c6c6c8;
+  --ch-line: var(--accent);
+  --ch-fill-top: var(--accent-20);
+  --ch-fill-bottom: transparent;
+  --ch-grid: var(--sep);
   --ch-text: var(--c-tertiary);
   --ch-font: 11;
   --ch-width: 2;
-  --ch-dot: #0a7c8c;
+  --ch-dot: var(--accent);
   --ch-dot-size: 1.8;
   --ch-pad-left: 14;
   --ch-pad-right: 4;
@@ -253,24 +237,14 @@
   --ch-pad-bottom: 18;
 }
 
-[data-theme='dark'] .ch-mood {
-  --ch-line: #64d2ff;
-  --ch-fill-top: rgba(100, 210, 255, 0.22);
-  --ch-fill-bottom: rgba(100, 210, 255, 0.01);
-  --ch-grid: #38383a;
-  --ch-text: #8e8e93;
-  --ch-dot: #64d2ff;
-}
-
-/* Тревога — самостоятельный график по своей шкале 1–5: цвет столбика тянется
-   от спокойного тона к тревожному, как кружки в форме записи. */
+/* Цвет столбцов следует шкале тревоги 1–5. */
 .ch-anx {
   --ch-bar: #e8b93c;
   --ch-bar-hi: #ce3a2a;
   /* Предел ширины столбика. В макете месяц из 31 дня даёт столбик около 7px;
        на коротких периодах без предела он раздувался бы до плашки. */
   --ch-bar-max: 16;
-  --ch-grid: #dcdce0;
+  --ch-grid: var(--sep);
   --ch-text: var(--c-tertiary);
   --ch-font: 11;
   --ch-pad-left: 14;
@@ -282,8 +256,6 @@
 [data-theme='dark'] .ch-anx {
   --ch-bar: #ffd60a;
   --ch-bar-hi: #ff6f63;
-  --ch-grid: #2e2e31;
-  --ch-text: #8e8e93;
 }
 
 /* ============================================

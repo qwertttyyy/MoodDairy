@@ -244,23 +244,24 @@ const TABS: ReadonlyArray<{ name: TabName; label: string; icon: ReactNode }> = [
     label: 'Записи',
     icon: (
       <>
-        <path d="M3.6 10.6 12 3.9l8.4 6.7" />
-        <path d="M5.9 9.6V19a1.2 1.2 0 0 0 1.2 1.2h9.8A1.2 1.2 0 0 0 18.1 19V9.6" />
+        <path d="M12 5.5C9.7 4 6.6 3.7 3.5 4.7v13.6c3.1-1 6.2-.7 8.5.8 2.3-1.5 5.4-1.8 8.5-.8V4.7C17.4 3.7 14.3 4 12 5.5Zm0 0v13.6" />
+        <path d="M6.5 8.7h2.3m6.4 0h2.3M6.5 12h2.3m6.4 0h2.3" />
       </>
     ),
   },
   {
     name: 'chart',
     label: 'График',
-    icon: <path d="M2.8 12.4h3.6l2.1-6.2 3.5 12.1 2.3-7 1.5 3.1h5.4" />,
+    icon: <path d="M4 4.5v13a2 2 0 0 0 2 2h14M7.5 14l4.3-4.3 3 2.6L20 6.8" />,
   },
   {
     name: 'settings',
     label: 'Настройки',
     icon: (
       <>
-        <circle cx="12" cy="12" r="3.1" />
-        <path d="M12 2.9v2.3M12 18.8v2.3M21.1 12h-2.3M5.2 12H2.9M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" />
+        <path d="M4 7h8m4 0h4M4 17h4m4 0h8" />
+        <circle cx="14" cy="7" r="2" />
+        <circle cx="10" cy="17" r="2" />
       </>
     ),
   },
@@ -269,12 +270,12 @@ const TABS: ReadonlyArray<{ name: TabName; label: string; icon: ReactNode }> = [
 /** Плавающая капсула вкладок. Активная подсвечена своей плашкой. */
 function TabBar({ tab, visited, onChange }: TabBarProps) {
   return (
-    <nav className="tab-bar liquid-glass" aria-label="Основная навигация">
+    <nav className="tab-bar liquid-glass" data-active-tab={tab} aria-label="Основная навигация">
       {TABS.map((item) => (
         <button
           type="button"
           key={item.name}
-          className={item.name === tab ? 'tab-btn active' : 'tab-btn'}
+          className="tab-btn"
           onClick={() => onChange(item.name)}
           aria-label={item.label}
           aria-current={item.name === tab ? 'page' : undefined}

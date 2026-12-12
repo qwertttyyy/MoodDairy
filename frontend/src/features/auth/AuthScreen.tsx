@@ -75,8 +75,13 @@ export function AuthScreen() {
   return (
     <main className="screen auth-screen">
       <div className="auth-card">
-        <h1 className="auth-title">Moods</h1>
-        <p className="auth-sub">Войди или создай аккаунт</p>
+        <div className="auth-brand">
+          <img src="/favicon.svg" alt="" width="56" height="56" />
+          <div>
+            <h1 className="auth-title">Moods</h1>
+            <p className="auth-sub">Войди или создай аккаунт</p>
+          </div>
+        </div>
         {sessionMessage ? (
           <p className="auth-session-message" role="status">
             {sessionMessage}

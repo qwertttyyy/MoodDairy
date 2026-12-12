@@ -71,9 +71,9 @@ interface Point {
 const FALLBACK = {
   line: [10, 124, 140, 1],
   fillTop: [10, 124, 140, 0.2],
-  fillBottom: [10, 124, 140, 0.01],
-  grid: [198, 198, 200, 1],
-  text: [114, 114, 122, 1],
+  fillBottom: [10, 124, 140, 0],
+  grid: [222, 222, 222, 1],
+  text: [102, 102, 102, 1],
 } satisfies Record<string, Rgba>
 
 /**

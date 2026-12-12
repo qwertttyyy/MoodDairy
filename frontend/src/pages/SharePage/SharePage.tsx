@@ -120,7 +120,7 @@ function useSystemTheme(): void {
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
       document
         .querySelector('meta[name="theme-color"]')
-        ?.setAttribute('content', dark ? '#000000' : '#f2f2f7')
+        ?.setAttribute('content', dark ? '#0a0a0a' : '#ededed')
     }
     const handleChange = (event: MediaQueryListEvent) => apply(event.matches)
     apply(preference.matches)

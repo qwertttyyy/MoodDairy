@@ -1,8 +1,4 @@
-/* entries.css — лента записей.
-
-   Один день = один заголовок плюс одна плотная группа строк. Стекла здесь нет:
-   материал живёт только в навигации, а под содержимым должен быть холст —
-   иначе стекло ложится на стекло и края плашек грязнят картинку. */
+/* entries.css — лента записей, сгруппированная по дням. */
 
 /* ============================================
    ДЕНЬ
@@ -14,36 +10,39 @@
 /* Первому дню отступ сверху не нужен: его держит нижний отступ большого
    заголовка экрана. */
 .feed-day + .feed-day {
-  margin-top: 18px;
+  margin-top: 22px;
 }
 
 /* ============================================
    ЗАГОЛОВОК ДНЯ
-   Он же липкая сводка дня. В потоке это крупный заголовок 20 pt; упёршись в
-   верхнюю панель, он ужимается до строки 15 pt на подложке --pin и показывает
-   полосу с оценками дня. Высота в обоих состояниях одна — прилипание не
-   двигает содержимое.
+   При прилипании заголовок получает подложку и показывает полосу оценок.
+   Высота в обоих состояниях одна, поэтому строки не сдвигаются.
    Отрицательные поля по бокам компенсируют padding таба: подложка прилипшего
    заголовка должна доходить до кромок экрана.
    ============================================ */
 .feed-dayhead {
   position: sticky;
   top: var(--sticky-top);
-  /* Выше строк (у них z-index 1), но ниже затухания у нижней кромки (40):
-       у последнего дня заголовок доезжает до низа экрана, и там он должен
-       гаснуть вместе с содержимым, а не лежать поверх капсулы таб-бара. */
+  /* Выше строк, ниже нижней навигации. */
   z-index: 30;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 12px;
-  height: 34px;
-  margin: 0 -16px 8px;
+  height: 32px;
+  margin: 0 -16px 6px;
   padding: 0 16px;
-  font-size: 20px;
-  line-height: 25px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--c-primary);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  font-weight: 680;
+  letter-spacing: -0.01em;
+  color: var(--c-secondary);
+}
+
+.feed-dayhead:not(.is-pinned)::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sep);
 }
 
 .feed-dayhead-text {
@@ -53,10 +52,6 @@
 }
 
 .feed-dayhead.is-pinned {
-  align-items: center;
-  font-size: 15px;
-  line-height: 20px;
-  letter-spacing: -0.01em;
   background: var(--pin);
   box-shadow: inset 0 -0.5px 0 var(--sep);
 }
@@ -265,13 +260,16 @@
 .feed-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 2px;
+  gap: 5px;
+  margin-top: 5px;
 }
 
 .feed-tags span {
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--field-bg);
   overflow-wrap: anywhere;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 18px;
   color: var(--c-secondary);
 }
